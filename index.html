@@ -432,12 +432,11 @@
 .acts-live3-track{display:flex;flex-direction:column;will-change:transform}
 .acts-live3-track.is-moving{animation:actsLiveVertical 17s linear infinite}
 .acts-live3-track:hover{animation-play-state:paused}
-.acts-live3-item{min-height:62px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:9px;padding:12px 15px;border-bottom:1px solid rgba(255,255,255,.07)}
+.acts-live3-item{min-height:62px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:9px;padding:12px 15px;border-bottom:1px solid rgba(255,255,255,.07)}
 .acts-live3-flag{font-size:20px}
 .acts-live3-main{min-width:0}
 .acts-live3-name{display:block;color:#f4f7fb;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acts-live3-detail{display:block;color:#8f9cad;font-size:10px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.acts-live3-date{color:#728092;font-size:9px;white-space:nowrap}
 .acts-live3-empty{display:flex;align-items:center;justify-content:center;text-align:center;height:185px;color:#7f8b9a;font-size:11px;padding:20px}
 @keyframes actsLiveVertical{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 @media(max-width:950px){.acts-live3-grid{grid-template-columns:1fr}.acts-live3-card{min-height:210px}}
@@ -1440,10 +1439,6 @@ command.style.setProperty(
     return String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt()));
   };
   const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  const shortDate=v=>{
-    if(!v) return '';
-    try{return new Date(v).toLocaleDateString('ko-KR',{month:'2-digit',day:'2-digit'}).replace(/\.\s*$/,'');}catch(e){return '';}
-  };
   function renderActivity(id,rows,label){
     const el=document.getElementById(id);
     if(!el) return;
@@ -1461,7 +1456,6 @@ command.style.setProperty(
       return '<div class="acts-live3-item">'
         +'<span class="acts-live3-flag">'+flagFromCode(r.country_code)+'</span>'
         +'<span class="acts-live3-main"><span class="acts-live3-name">'+esc(name)+'</span><span class="acts-live3-detail">'+esc(detail)+'</span></span>'
-        +'<span class="acts-live3-date">'+shortDate(r.occurred_at)+'</span>'
         +'</div>';
     }).join('');
     // 항목이 적어도 실제로 움직이는 느낌이 나도록 복제
