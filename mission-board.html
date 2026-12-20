@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
 
-  <title>선교활동 | ACTS Mission Alliance</title>
+  <title>선교사용 태권검도 무료 자료 | ACTS Mission Alliance</title>
 
   <meta
     name="description"
-    content="ACTS MISSION ALLIANCE의 국내외 선교 프로젝트와 선교활동 소식을 전합니다."
+    content="선교사를 위한 무료 태권검도 공개 영상. 태검 1장부터 배우고 선교 현장의 수련과 교육에 활용하세요."
   >
 
   <link rel="stylesheet" href="styles.css?v=5.1.2">
@@ -479,6 +479,13 @@
   }
 }
 
+    #missionNewsArchive[hidden] { display: none !important; }
+    .mission-learning { display: grid; gap: 16px; }
+    .mission-learning-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    .mission-learning .board-intro { margin: 0; }
+    .mission-learning .board-intro h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .mission-learning .detail-link-btn { margin-top: 14px; min-height: 44px; }
+    @media (max-width: 700px) { .mission-learning-grid { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="assets/acts-global-language.css?v=6.0"></head>
 
@@ -566,7 +573,7 @@
             <h3>MISSION HQ</h3>
             <a href="mission-hq.html">디지털 선교본부</a>
             <a href="missionary-support.html">선교사 지원센터</a>
-            <a href="mission-board.html">선교활동 게시판</a>
+            <a href="mission-board.html">선교사용 무료 태권검도</a>
             <a href="support.html">지원 안내</a>
           </section>
 
@@ -849,19 +856,33 @@
   <section class="board-intro">
 
     <h2>
-      ACTS MISSION & PROJECT
+      선교사용 태권검도 무료 자료
     </h2>
 
     <p>
-      ACTS는 교회와 선교사, 전문인과 지도자를 연결하여
-      국내외 선교 현장을 섬기고 있습니다.
-      진행 중인 선교활동과 프로젝트,
-      현장 소식과 참여 이야기를 이곳에서 나눕니다.
+      선교사님들이 태권검도를 무료로 배우고 선교 현장의 수련과 교육에 활용할 수 있도록
+      ACTS의 공개 영상 자료를 모았습니다. 아래 영상은 ACTS 회원가입 없이 볼 수 있습니다.
     </p>
 
   </section>
 
 
+  <section class="mission-learning" aria-label="태권검도 무료 영상">
+    <div class="mission-learning-grid">
+      <article class="board-intro">
+        <h3>처음이라면: 태검 1장</h3>
+        <p>입문 영상 한 편으로 시작해 동작의 순서를 익혀 보세요.</p>
+        <a class="detail-link-btn" href="https://www.youtube.com/watch?v=x4HFiyPCQC0">태검 1장 영상 보기</a>
+      </article>
+      <article class="board-intro">
+        <h3>태검 1~8장과 기본동작</h3>
+        <p>공식 영상교육관에서 품새와 기본동작 영상을 골라 반복 수련하거나 현장 교육의 참고자료로 활용하세요.</p>
+        <a class="detail-link-btn" href="media.html#training-video">태권검도 영상 자료실 보기</a>
+      </article>
+    </div>
+  </section>
+
+  <div id="missionNewsArchive" hidden>
   <div class="board-toolbar">
 
     <h2>
@@ -889,6 +910,8 @@
 
   </section>
 
+
+  </div>
 
   <div class="board-footer-note">
     ACTS MISSION ALLIANCE ·
@@ -1512,7 +1535,9 @@ function escapeHtml(value) {
 
   document.addEventListener(
     'DOMContentLoaded',
-    loadPosts
+    () => {
+      if (!document.getElementById('missionNewsArchive').hidden) loadPosts();
+    }
   );
 </script>
 
